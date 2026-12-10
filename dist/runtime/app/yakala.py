@@ -22,15 +22,13 @@ class Katman:
         self.kok.withdraw()
         self.kok.overrideredirect(True)
         self.kok.attributes("-topmost", True)
-        self.tuval = tk.Canvas(self.kok, highlightthickness=0, cursor="crosshair")
+        self.tuval = tk.Canvas(self.kok, highlightthickness=0, cursor="arrow")  # normal ok: beyaz dolgulu, her zeminde görünür
         self.tuval.pack(fill="both", expand=True)
         self.ad_kutusu = None
         self.sonuc = None
         self.ekran = self.koyu = None
         self.baslangic = self.secim = None
-        self.fare = None  # artı çizgileri için son mouse konumu
 
-        self.tuval.bind("<Motion>", self.hareket)
         self.tuval.bind("<ButtonPress-1>", self.bas)
         self.tuval.bind("<B1-Motion>", self.surukle)
         self.tuval.bind("<ButtonRelease-1>", self.birak)
@@ -61,25 +59,8 @@ class Katman:
             self.parlak_tk = ImageTk.PhotoImage(self.ekran.crop(self.secim))
             self.tuval.create_image(x1, y1, anchor="nw", image=self.parlak_tk)
             self.tuval.create_rectangle(x1, y1, x2, y2, outline="#00aaff", width=2)
-        self.arti_ciz()
-
-    def arti_ciz(self):
-        """Windows'un ters renkli imleci bazı zeminlerde kaybolur; her zeminde görünen
-        siyah + beyaz kesikli artı çizgileri mouse'u izler."""
-        self.tuval.delete("arti")
-        if not self.fare:
-            return
-        x, y = self.fare
-        g, yuk = self.ekran.size
-        for renk, kesik in (("black", ()), ("white", (4, 4))):
-            self.tuval.create_line(0, y, g, y, fill=renk, dash=kesik, tags="arti")
-            self.tuval.create_line(x, 0, x, yuk, fill=renk, dash=kesik, tags="arti")
 
     # --- mouse ---
-    def hareket(self, e):
-        self.fare = (e.x, e.y)
-        self.arti_ciz()
-
     def bas(self, e):
         self.ad_kapat()
         self.baslangic = (e.x, e.y)
@@ -87,7 +68,6 @@ class Katman:
         self.ciz()
 
     def surukle(self, e):
-        self.fare = (e.x, e.y)
         if self.baslangic:
             x0, y0 = self.baslangic
             self.secim = (min(x0, e.x), min(y0, e.y), max(x0, e.x), max(y0, e.y))
