@@ -6,7 +6,7 @@
 ## Tamamlananlar
 - Kaydetme mantığı: Ekran-Alıntısı-N, özel ad, çakışma, biçimler (png/jpg/bmp/webp/gif), ayarlar.json (testli).
 - Seçim katmanı (yakala.py): mouse seçimi, onay/ad/yeniden/Esc tuşları ayarlardan okunur.
-- Düzeltme: mouse seçim alanında kayboluyordu; artı çizgileri çok büyük bulundu; normal ok imlecine (arrow) geçildi (Windows testi bekliyor).
+- Düzeltme: mouse seçim alanında kayboluyordu; seçim ekranında kendi imlecimiz imlec.cur (ince siyah artı + beyaz kenar, paket/imlec_uret.py); yüklenemezse normal ok (Windows testi bekliyor).
 - ayarlar_pencere.py: klasör, biçim, JPG kalitesi, tuşlar, başlangıç; ayarlar.dogrula (testli).
 - paket/paketle.sh: Linux'ta dist/ShotBox.exe (mingw başlatıcı) + dist/runtime (gömülü Python 3.12, tkinter, Pillow, pystray, keyboard).
 - main.py: pystray menüsü (Yakala/Ayarlar/Klasörü aç/Çıkış), kısayol yeniden kaydı, baslangic.py (HKCU Run).
@@ -22,4 +22,4 @@
 - Henüz onaylanmadı (öneri: Windows'ta exe testi).
 
 ## Son güncelleme
-- 2026-12-10: Seçim ekranında normal ok imleci kullanılıyor.
+- 2026-12-10: Seçim ekranına kullanıcının seçtiği artı imleci eklendi.

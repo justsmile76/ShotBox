@@ -1,9 +1,25 @@
 """Tam ekran seçim katmanı: mouse ile alan seç, Enter kaydet, S ad ver, N yeniden, Esc çık."""
+import os
+import sys
 import tkinter as tk
 
 from PIL import Image, ImageEnhance, ImageGrab, ImageTk
 
 from kaydet import kaydet
+
+
+_IMLEC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "imlec.cur")
+
+
+def _imlec_ayarla(tuval):
+    """Windows'ta kendi imlecimiz (ince siyah artı, beyaz kenar); yoksa normal ok."""
+    if sys.platform == "win32" and os.path.exists(_IMLEC):
+        try:
+            tuval.config(cursor="{@" + _IMLEC + "}")  # süslü parantez: boşluklu yol
+            return
+        except tk.TclError:
+            pass
+    tuval.config(cursor="arrow")
 
 
 _ESDEGER = {"return": "enter", "kp_enter": "enter"}
@@ -22,7 +38,8 @@ class Katman:
         self.kok.withdraw()
         self.kok.overrideredirect(True)
         self.kok.attributes("-topmost", True)
-        self.tuval = tk.Canvas(self.kok, highlightthickness=0, cursor="arrow")  # normal ok: beyaz dolgulu, her zeminde görünür
+        self.tuval = tk.Canvas(self.kok, highlightthickness=0)
+        _imlec_ayarla(self.tuval)
         self.tuval.pack(fill="both", expand=True)
         self.ad_kutusu = None
         self.sonuc = None

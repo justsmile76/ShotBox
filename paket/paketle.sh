@@ -22,7 +22,7 @@ cp -r tk/Lib/tkinter "$RT/Lib/"
 mkdir -p "$RT/tcl" && cp -r tk/tcl/tcl8 tk/tcl/tcl8.6 tk/tcl/tk8.6 "$RT/tcl/"
 for w in whl/*.whl; do python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$w" "$RT/Lib/site-packages"; done
 printf 'python312.zip\r\n.\r\nLib\r\nLib\\site-packages\r\napp\r\n' > "$RT/python312._pth"
-cp "$KOK"/main.py "$KOK"/yakala.py "$KOK"/kaydet.py "$KOK"/ayarlar.py "$KOK"/ayarlar_pencere.py "$KOK"/baslangic.py "$RT/app/"
+cp "$KOK"/main.py "$KOK"/yakala.py "$KOK"/kaydet.py "$KOK"/ayarlar.py "$KOK"/ayarlar_pencere.py "$KOK"/baslangic.py "$KOK"/imlec.cur "$RT/app/"
 
 # Simge + baslatici
 python3 -c "
