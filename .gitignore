@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+paket/.indir/
+ShotBox.zip
+ayarlar.json
+hata.log
